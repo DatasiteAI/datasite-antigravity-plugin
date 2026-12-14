@@ -20,6 +20,7 @@
     "contracts",
     "document search"
   ],
+  "skills": "mcp-skills/skills",
   "suggestedPrompts": [
     "Show me the Datasite projects I can access and list the folders in [Project Name].",
     "Search [Project Name] for documents referencing change-of-control provisions or pending litigation, and provide links to the matching sources.",

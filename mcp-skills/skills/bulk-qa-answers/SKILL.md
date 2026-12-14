@@ -245,7 +245,7 @@ If there are Partial answers, offer:
 ## Common Issues
 
 **`getProjectOverview` fails or returns the wrong project**
-Check that the Datasite connection is set up and signed in (in Antigravity, open `/plugin` and check the datasite plugin; sign in again if prompted). If you have multiple projects open, confirm with the user which project to use.
+Check that the Datasite connector is connected and signed in (reconnect the Datasite connector in your client if needed). If you have multiple projects open, confirm with the user which project to use.
 
 **`listFolderContents` returns no results**
 The fileroom may be empty or unpublished. Re-run `listFolderContents` without a `metadataId` to list all filerooms from the root. If a fileroom exists but shows 0 documents, the content may not yet be published — note this to the user and proceed with what is available.
@@ -254,7 +254,7 @@ The fileroom may be empty or unpublished. Re-run `listFolderContents` without a 
 AI document search access is not enabled for this project. Follow the AI document search prompt in the Feature Requirements section above. Do not attempt to answer using your training knowledge.
 
 **MCP disconnects mid-workflow**
-Reconnect by signing in to the Datasite plugin again (`/plugin` → datasite → Sign in). Resume from the last completed step — results already gathered do not need to be re-fetched.
+Reconnect the Datasite connector in your client (sign in again if prompted). Resume from the last completed step — results already gathered do not need to be re-fetched.
 
 **`updateContent` or `createContent` returns a permissions error**
 The user's Datasite account may not have Editor permissions on this project. Ask them to check their role in Datasite project settings.
