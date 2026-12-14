@@ -8,7 +8,7 @@ Connect Antigravity to [Datasite](https://www.datasite.com) to discover deal roo
 |---|---|
 | `plugin.json` | Plugin manifest |
 | `mcp_config.json` | Remote MCP server (Streamable HTTP) with OAuth |
-| `skills/` | Eight sell-side deal room skills (see below) |
+| `mcp-skills/` | Git submodule of [DatasiteAI/mcp-skills](https://github.com/DatasiteAI/mcp-skills); its `skills/` folder holds the eight deal room skills (see below) and is loaded through `"skills"` in `plugin.json` |
 | `rules/AGENTS.md` | Always-on rules for using the Datasite tools safely |
 | `assets/logo.png` | Plugin logo |
 
@@ -24,6 +24,16 @@ From the Antigravity Marketplace, install **Datasite**, or from a shell:
 ```bash
 agy plugin install https://github.com/DatasiteAI/datasite-antigravity-plugin
 ```
+
+`agy plugin install` fetches the skills submodule automatically. If you clone the repository yourself, include the submodule:
+
+```bash
+git clone --recurse-submodules https://github.com/DatasiteAI/datasite-antigravity-plugin
+# or, in an existing clone:
+git submodule update --init
+```
+
+Without the submodule the plugin still loads, but with no skills.
 
 ## Authentication
 
@@ -65,6 +75,13 @@ Write tools ask for confirmation before changing anything (see `rules/AGENTS.md`
 | `risk-analysis-audit` | Surface potential risk signals by workstream for diligence review |
 | `bulk-qa-answers` | Draft sell-side answers to buyer questions from data room content, for human review |
 | `launch-readiness-orchestrator` | One pre-go-live readiness view combining gap, quality and risk checks |
+
+The skills are maintained in [DatasiteAI/mcp-skills](https://github.com/DatasiteAI/mcp-skills), shared with other Datasite MCP clients. Change them there, then update the submodule here:
+
+```bash
+git submodule update --remote mcp-skills
+git add mcp-skills
+```
 
 Content-level checks read documents through `searchDocuments` and need AI document search access on the project. Without it, skills fall back to metadata-only checks or show how to activate it. Skills never answer content questions from general knowledge.
 

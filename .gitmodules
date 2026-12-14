@@ -1,0 +1,4 @@
+[submodule "mcp-skills"]
+	path = mcp-skills
+	url = https://github.com/DatasiteAI/mcp-skills.git
+	branch = main
