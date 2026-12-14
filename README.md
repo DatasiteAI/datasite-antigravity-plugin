@@ -80,4 +80,4 @@ Contact Datasite support at https://www.datasite.com/en/contact/support.
 
 ## License
 
-See [LICENSE](LICENSE).
+Use of this plugin is subject to the [Datasite API Program Terms](https://www.datasite.com/en/legal/api-program-terms). See [LICENSE](LICENSE).
